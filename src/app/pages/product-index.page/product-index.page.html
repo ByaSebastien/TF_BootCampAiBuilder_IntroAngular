@@ -1,0 +1,10 @@
+<h2>Product Index</h2>
+<div class="content">
+  @for (p of products(); track p.id){
+    <div class="card">
+      <h3>{{ p.name }}</h3>
+      <h4>{{ p.price }}</h4>
+      <img [src]="p.imageUrl" alt="image">
+    </div>
+  }
+</div>
