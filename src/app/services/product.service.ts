@@ -53,4 +53,8 @@ export class ProductService {
 
     return signal(product);
   }
+
+  delete(id: number) {
+    this._products.set(this._products().filter((p) => p.id !== id));
+  }
 }

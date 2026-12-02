@@ -1,0 +1,15 @@
+<button routerLink="/product">Retour à l'index</button>
+<div class="product">
+  <h3>{{ product().name }}</h3>
+  <h4>{{ product().price | money : 'EUR' }}</h4>
+  <img [src]="product().imageUrl" alt="image">
+  <p>{{ product().description }}</p>
+  <button (click)="askDeletion()">❌</button>
+</div>
+
+@if (askDelete()) {
+  <app-dialog
+    [productName]="product().name"
+    (confirm)="handleConfirm($event)"
+  ></app-dialog>
+}

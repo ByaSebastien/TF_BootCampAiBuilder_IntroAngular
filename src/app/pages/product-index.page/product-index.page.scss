@@ -11,24 +11,5 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-
-    .card{
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      width: 25%;
-      padding: 1rem;
-      transition: transform 0.5s ease-in-out;
-      cursor: pointer;
-
-      img {
-        width: 100%;
-      }
-    }
-
-    .card:hover{
-      transform: scale(1.1);
-    }
   }
 }

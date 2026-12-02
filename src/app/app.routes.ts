@@ -8,8 +8,21 @@ export const routes: Routes = [
   },
   {
     path: 'product',
-    loadComponent: () =>
-      import('./pages/product-index.page/product-index.page')
-        .then(m => m.ProductIndexPage)
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/product-index.page/product-index.page').then(
+            (m) => m.ProductIndexPage,
+          ),
+      },
+      {
+        path: ':id',
+        loadComponent: () =>
+          import('./pages/product-details.page/product-details.page').then(
+            (m) => m.ProductDetailsPage,
+          ),
+      },
+    ],
   },
 ];
