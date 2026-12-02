@@ -52,11 +52,5 @@ export class ProductService {
     }
 
     return signal(product);
-
-    for (let p of this._products()){
-      if(p.id === id){
-        return signal(p);
-      }
-    }
   }
 }
