@@ -7,7 +7,9 @@ export class CartService {
   private readonly _cartLines: WritableSignal<CartLine[]> = signal([]);
 
   count = computed(() =>
-    this._cartLines().length
+    this._cartLines()
+      .map(cl => cl.quantity)
+      .reduce((a, b) => a + b, 0)
   );
 
   total = computed(() =>
