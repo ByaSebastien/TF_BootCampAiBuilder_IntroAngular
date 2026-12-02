@@ -10,6 +10,7 @@ import { ProductService } from '../../services/product.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MoneyPipe } from '../../pipes/money-pipe';
 import { DialogComponent } from '../../components/dialog.component/dialog.component';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   imports: [RouterLink, MoneyPipe, DialogComponent],
@@ -18,6 +19,7 @@ import { DialogComponent } from '../../components/dialog.component/dialog.compon
 })
 export class ProductDetailsPage {
   private readonly _productService = inject(ProductService);
+  private readonly _cartService = inject(CartService);
   private readonly _ar = inject(ActivatedRoute);
   private readonly _router = inject(Router);
 
@@ -41,5 +43,9 @@ export class ProductDetailsPage {
       this._router.navigate(['/product']);
     }
     this.askDelete.set(false);
+  }
+
+  addToCart(): void {
+    this._cartService.add(this.product());
   }
 }

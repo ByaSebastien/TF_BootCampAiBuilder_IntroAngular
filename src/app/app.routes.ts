@@ -25,4 +25,11 @@ export const routes: Routes = [
       },
     ],
   },
+  {
+    path: 'cart',
+    loadComponent: () =>
+      import('./pages/cart.page/cart.page').then(
+        (m) => m.CartPage,
+      ),
+  },
 ];

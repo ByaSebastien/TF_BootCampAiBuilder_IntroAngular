@@ -1,0 +1,26 @@
+<h2>Panier</h2>
+<div class="content">
+  <div class="row">
+    <h4>Image</h4>
+    <h4>Nom</h4>
+    <h4>Quantité</h4>
+    <h4>Action</h4>
+  </div>
+  @for (cl of cart(); track cl.product.id) {
+    <div class="row">
+      <img [src]="cl.product.imageUrl" alt="image">
+      <h3>{{cl.product.name}}</h3>
+      <p>{{cl.quantity}}</p>
+      <div class="buttons">
+        <button (click)="withdraw(cl.product.id)">➖</button>
+        <button (click)="append(cl.product.id)">➕</button>
+        <button (click)="remove(cl.product.id)">❌</button>
+      </div>
+    </div>
+  } @empty {
+    <p>Panier vide</p>
+  }
+  @if (total()) {
+    <p class="total">Total : {{total() | money}}</p>
+  }
+</div>

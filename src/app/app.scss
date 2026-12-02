@@ -4,10 +4,36 @@
   min-height: 100vh;
 
   header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: darkcyan;
     color: white;
     text-align: center;
     padding: 1rem;
+
+    h1 {
+      cursor: pointer;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    h1:hover {
+      transform: scale(1.1);
+    }
+
+    p {
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      padding: 1rem;
+      background-color: white;
+      color: black;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    p:hover {
+      transform: scale(1.1);
+    }
   }
 
   main {
